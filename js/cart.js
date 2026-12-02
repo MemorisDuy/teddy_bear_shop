@@ -18,7 +18,10 @@ class TeddyBearCart {
         if (path.includes('/pages/')) return '../';
         if (path.includes('/cart/')) return './';
         if (path.includes('/admin/')) return '../';
-        return '/teddy_bear_shop/';
+        if (path.includes('/user/')) return '../';
+        if (path.includes('/auth/')) return '../';
+        if (path.startsWith('/teddy_bear_shop/')) return '/teddy_bear_shop/';
+        return '/';
     }
 
     init() {
