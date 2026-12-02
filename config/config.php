@@ -36,7 +36,10 @@ define('FREE_SHIPPING_MIN', 500000);
 // Basic constants
 define('SITE_NAME', 'Teddy Bear Paradise 🐻');
 if (isset($_SERVER['HTTP_HOST']) && strpos($_SERVER['HTTP_HOST'], 'infinityfree') !== false) {
-    define('SITE_URL', 'http://teddyshop.infinityfree.io');
+    $is_https = (!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off')
+        || (isset($_SERVER['HTTP_X_FORWARDED_PROTO']) && $_SERVER['HTTP_X_FORWARDED_PROTO'] === 'https')
+        || (isset($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443);
+    define('SITE_URL', ($is_https ? 'https' : 'http') . '://' . $_SERVER['HTTP_HOST']);
     define('DB_HOST', 'sql105.infinityfree.com');
     define('DB_NAME', 'if0_43453427_teddyshop');
     define('DB_USER', 'if0_43453427');
